@@ -44,18 +44,7 @@ query($login: String!) {
   user(login: $login) {
     repositories(first: 30, ownerAffiliations: OWNER, isFork: false, privacy: PUBLIC) {
       nodes {
-        name
-        description
-        stargazerCount
-        pushedAt
-        primaryLanguage { name }
-        languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
-          edges { size node { name } }
-        }
-        releases(first: 10, orderBy: {field: CREATED_AT, direction: DESC}) {
-          totalCount
-          nodes { tagName isDraft isPrerelease publishedAt }
-        }
+        ...repoFields
       }
     }
     contributionsCollection {
@@ -69,6 +58,24 @@ query($login: String!) {
       }
     }
   }
+  mirixCleaner: repository(owner: "Mirix-Software", name: "mirix-cleaner") {
+    ...repoFields
+  }
+}
+
+fragment repoFields on Repository {
+  name
+  description
+  stargazerCount
+  pushedAt
+  primaryLanguage { name }
+  languages(first: 10, orderBy: {field: SIZE, direction: DESC}) {
+    edges { size node { name } }
+  }
+  releases(first: 10, orderBy: {field: CREATED_AT, direction: DESC}) {
+    totalCount
+    nodes { tagName isDraft isPrerelease publishedAt }
+  }
 }
 `
 
@@ -79,7 +86,8 @@ type graphQLRequest struct {
 
 type graphQLResponse struct {
 	Data struct {
-		User *userData `json:"user"`
+		User         *userData `json:"user"`
+		MirixCleaner *repoNode `json:"mirixCleaner"`
 	} `json:"data"`
 	Errors []struct {
 		Message string `json:"message"`
@@ -155,9 +163,9 @@ type cartHalfConfig struct {
 	slotNum string
 }
 
-func fetchGitHubData(username, token string) (*userData, error) {
+func fetchGitHubData(username, token string) (*userData, *repoNode, error) {
 	if token == "" {
-		return nil, errors.New("GITHUB_TOKEN is required for GraphQL API")
+		return nil, nil, errors.New("GITHUB_TOKEN is required for GraphQL API")
 	}
 
 	payload, err := json.Marshal(graphQLRequest{
@@ -165,12 +173,12 @@ func fetchGitHubData(username, token string) (*userData, error) {
 		Variables: map[string]string{"login": username},
 	})
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 
 	req, err := http.NewRequest(http.MethodPost, "https://api.github.com/graphql", bytes.NewReader(payload))
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	req.Header.Set("Authorization", "Bearer "+token)
 	req.Header.Set("Content-Type", "application/json")
@@ -179,33 +187,33 @@ func fetchGitHubData(username, token string) (*userData, error) {
 	client := &http.Client{Timeout: 20 * time.Second}
 	resp, err := client.Do(req)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	defer resp.Body.Close()
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
-		return nil, fmt.Errorf("github graphql status %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
+		return nil, nil, fmt.Errorf("github graphql status %d: %s", resp.StatusCode, strings.TrimSpace(string(body)))
 	}
 
 	var parsed graphQLResponse
 	if err := json.Unmarshal(body, &parsed); err != nil {
-		return nil, err
+		return nil, nil, err
 	}
 	if len(parsed.Errors) > 0 {
 		msgs := make([]string, len(parsed.Errors))
 		for i, e := range parsed.Errors {
 			msgs[i] = e.Message
 		}
-		return nil, fmt.Errorf("graphql errors: %s", strings.Join(msgs, "; "))
+		return nil, nil, fmt.Errorf("graphql errors: %s", strings.Join(msgs, "; "))
 	}
 	if parsed.Data.User == nil {
-		return nil, fmt.Errorf("user %q not found", username)
+		return nil, nil, fmt.Errorf("user %q not found", username)
 	}
-	return parsed.Data.User, nil
+	return parsed.Data.User, parsed.Data.MirixCleaner, nil
 }
 
 func steppedFrame(w, h int, fill, stroke string, rivets bool) string {
@@ -759,7 +767,7 @@ func run() error {
 	}
 	token := os.Getenv("GITHUB_TOKEN")
 
-	user, err := fetchGitHubData(username, token)
+	user, mirixCleaner, err := fetchGitHubData(username, token)
 	if err != nil {
 		return err
 	}
@@ -772,6 +780,12 @@ func run() error {
 		}
 		repos = append(repos, r)
 		byName[r.Name] = r
+	}
+	if mirixCleaner != nil {
+		if _, exists := byName[mirixCleaner.Name]; !exists {
+			repos = append(repos, *mirixCleaner)
+			byName[mirixCleaner.Name] = *mirixCleaner
+		}
 	}
 
 	cc := user.ContributionsCollection

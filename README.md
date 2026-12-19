@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/aerosstube/mirix-cleaner"><img src="./assets/cart-mirix.svg" width="49%" alt="mirix-cleaner" /></a>
+  <a href="https://github.com/Mirix-Software/mirix-cleaner"><img src="./assets/cart-mirix.svg" width="49%" alt="mirix-cleaner" /></a>
   <a href="https://github.com/aerosstube/anime-kodik-parser"><img src="./assets/cart-kodik.svg" width="49%" alt="anime-kodik-parser" /></a>
 </p>
 
