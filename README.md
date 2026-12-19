@@ -1,9 +1,21 @@
 <p align="center">
-  <img src="./assets/banner-campfire.gif" width="100%" alt="aerosstube pixel campfire and aurora" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/banner-campfire.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/banner-campfire.gif" />
+    <img src="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/banner-campfire.gif" width="100%" alt="aerosstube pixel campfire and aurora" />
+  </picture>
 </p>
 
 <p align="center">
-  <img src="./assets/mascot-fox.gif" width="19%" align="middle" alt="aerosstube spinning fox mascot" />&nbsp;&nbsp;<img src="./assets/hero-plate.svg" width="77%" align="middle" alt="aerosstube indie devlog" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/mascot-fox.gif" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/mascot-fox.gif" />
+    <img src="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/mascot-fox.gif" width="19%" align="middle" alt="aerosstube spinning fox mascot" />
+  </picture>&nbsp;&nbsp;<picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/hero-plate.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/hero-plate.svg" />
+    <img src="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/hero-plate.svg" width="77%" align="middle" alt="aerosstube indie devlog" />
+  </picture>
 </p>
 
 <p align="center">
@@ -16,7 +28,11 @@
 </p>
 
 <p align="center">
-  <img src="./assets/indie-stats.svg" width="100%" alt="Telemetry HUD" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/indie-stats.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/indie-stats.svg" />
+    <img src="https://raw.githubusercontent.com/aerosstube/aerosstube/main/assets/indie-stats.svg" width="100%" alt="Telemetry HUD" />
+  </picture>
 </p>
 
 <p align="center">
@@ -27,4 +43,4 @@
   </picture>
 </p>
 
-<p align="right"><sub>~ <a href="https://github.com/aerosstube">aerosstube</a></sub></p>
+<p align="right"><sub>~ aerosstube</sub></p>
