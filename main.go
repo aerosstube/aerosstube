@@ -507,7 +507,7 @@ func buildCartHalf(cfg cartHalfConfig) string {
 }
 
 func buildStatsSVG(
-	contribs, commits, prs, releases, reposCount, starsTotal int,
+	contribs, commits, prs, releases, reposCount, starsTotal, last7Days, todayCount int,
 	weekdays []weekdayCount,
 	topLangs []langShare,
 	otherDetail string,
@@ -521,9 +521,7 @@ func buildStatsSVG(
 	maxV := 1
 	peakDay := ""
 	peakVal := -1
-	wdSum := 0
 	for _, wd := range weekdays {
-		wdSum += wd.count
 		if wd.count > maxV {
 			maxV = wd.count
 		}
@@ -673,7 +671,7 @@ func buildStatsSVG(
   </g>
 
   <rect x="24" y="142" width="464" height="228" fill="%s" stroke="%s" stroke-width="1.5"/>
-  <text x="40" y="166" fill="%s" font-family="%s" font-size="12.5" font-weight="800">WEEKDAY ACTIVITY</text>
+  <text x="40" y="166" fill="%s" font-family="%s" font-size="12.5" font-weight="800">WEEKDAY RHYTHM · 12M</text>
   <text x="472" y="166" text-anchor="end" fill="%s" font-family="%s" font-size="11.5" font-weight="700">PEAK: %s %d</text>
 
   <line x1="40" y1="220" x2="472" y2="220" stroke="#232a3e" stroke-dasharray="3 4"/>
@@ -696,7 +694,7 @@ func buildStatsSVG(
   <text x="666" y="352" fill="%s" font-family="%s" font-size="11.5" font-weight="700">%d %s</text>
 
   <text x="24" y="391" fill="%s" font-family="%s" font-size="10.5">Click any cartridge above to open its repo on GitHub.</text>
-  <text x="736" y="391" text-anchor="end" fill="%s" font-family="%s" font-size="10.5">MON-SUN SUM: %d</text>
+  <text x="736" y="391" text-anchor="end" fill="%s" font-family="%s" font-size="10.5">LAST 7D: %d · TODAY: %d</text>
 </svg>`,
 		w, h, w, h,
 		steppedFrame(w, h, bgOuter, borderColor, true),
@@ -726,7 +724,7 @@ func buildStatsSVG(
 		pixelStar(646, 341, 2, amber),
 		amber, fontMono, starsTotal, starWord,
 		dim, fontMono,
-		dim, fontMono, wdSum,
+		dim, fontMono, last7Days, todayCount,
 	)
 }
 
@@ -798,11 +796,22 @@ func run() error {
 	}
 
 	var rawWD [7]int
+	var dailyCounts []int
 	for _, wk := range cal.Weeks {
 		for _, day := range wk.ContributionDays {
 			if day.Weekday >= 0 && day.Weekday < 7 {
 				rawWD[day.Weekday] += day.ContributionCount
 			}
+			dailyCounts = append(dailyCounts, day.ContributionCount)
+		}
+	}
+	todayCount := 0
+	last7Days := 0
+	if len(dailyCounts) > 0 {
+		todayCount = dailyCounts[len(dailyCounts)-1]
+		start := max(0, len(dailyCounts)-7)
+		for _, c := range dailyCounts[start:] {
+			last7Days += c
 		}
 	}
 	weekdays := []weekdayCount{
@@ -921,6 +930,8 @@ func run() error {
 		totalReleases,
 		len(repos),
 		totalStars,
+		last7Days,
+		todayCount,
 		weekdays,
 		topLangs,
 		otherDetail,
