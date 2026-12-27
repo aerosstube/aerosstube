@@ -14,7 +14,7 @@
   <text x="290" y="39" text-anchor="middle" fill="#e86a58" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="11" font-weight="700">Rust</text>
 
   <rect x="698" y="28" width="2" height="2" fill="#f6ae2d"/><rect x="698" y="30" width="2" height="2" fill="#f6ae2d"/><rect x="694" y="32" width="2" height="2" fill="#f6ae2d"/><rect x="696" y="32" width="2" height="2" fill="#f6ae2d"/><rect x="698" y="32" width="2" height="2" fill="#f6ae2d"/><rect x="700" y="32" width="2" height="2" fill="#f6ae2d"/><rect x="702" y="32" width="2" height="2" fill="#f6ae2d"/><rect x="696" y="34" width="2" height="2" fill="#f6ae2d"/><rect x="698" y="34" width="2" height="2" fill="#f6ae2d"/><rect x="700" y="34" width="2" height="2" fill="#f6ae2d"/><rect x="696" y="36" width="2" height="2" fill="#f6ae2d"/><rect x="700" y="36" width="2" height="2" fill="#f6ae2d"/><rect x="694" y="38" width="2" height="2" fill="#f6ae2d"/><rect x="702" y="38" width="2" height="2" fill="#f6ae2d"/>
-  <text x="712" y="40" fill="#f6ae2d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="14" font-weight="800">6</text>
+  <text x="712" y="40" fill="#f6ae2d" font-family="ui-monospace,SFMono-Regular,'SF Mono',Menlo,Consolas,monospace" font-size="14" font-weight="800">7</text>
 
   <text x="86" y="70" fill="#d8e0ef" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13.5">Native Rust mod loader for Discord Phoenix with 180 built-in Vencord plugins</text>
   <text x="86" y="90" fill="#9aa5be" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="12.5">Custom .theme.css support and cross-platform GUI installer</text>
